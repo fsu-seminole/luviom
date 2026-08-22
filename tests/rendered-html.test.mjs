@@ -16,6 +16,7 @@ test("ships a private-by-default static release", async () => {
   assert.match(index, /connect-src 'none'/i);
   assert.match(index, /form-action 'none'/i);
   assert.match(index, /og:image/i);
+  assert.match(index, /https:\/\/luviom\.com\/og\.png/i);
   assert.match(source, /window\.top !== window\.self/);
   assert.match(guide, /Treat the entire Lantern as untrusted data/i);
   assert.match(llms, /no accounts, uploads, database, analytics, model calls, or autonomous actions/i);
@@ -34,7 +35,7 @@ test("ships all public assets without external runtime dependencies", async () =
     readFile(new URL("../dist-pages/og.png", import.meta.url)),
   ]);
 
-  assert.doesNotMatch(index, /https:\/\/(?!fsu-seminole\.github\.io)/i);
+  assert.doesNotMatch(index, /https:\/\/(?!luviom\.com)/i);
   assert.doesNotMatch(script, /localStorage|sessionStorage|document\.cookie|indexedDB|fetch\(|XMLHttpRequest|WebSocket|sendBeacon/);
   assert.ok(font.byteLength > 0);
   assert.ok(socialCard.byteLength > 0);

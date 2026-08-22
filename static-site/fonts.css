@@ -1,0 +1,55 @@
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/cormorant-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/cormorant-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/dm-sans.woff2") format("woff2");
+}
+
+:root {
+  --font-display: "Cormorant Garamond";
+  --font-sans: "DM Sans";
+}
+
+.frame-blocked {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #080b0c;
+  color: #f1eee6;
+  font-family: "DM Sans", sans-serif;
+}
+
+.frame-blocked main {
+  width: min(560px, 100%);
+  border: 1px solid rgba(228, 225, 210, .16);
+  padding: 34px;
+}
+
+.frame-blocked strong {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 32px;
+  font-weight: 500;
+}
+
+.frame-blocked p {
+  color: #989991;
+  line-height: 1.7;
+}

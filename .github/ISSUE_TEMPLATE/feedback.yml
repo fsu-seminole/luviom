@@ -1,0 +1,39 @@
+name: Luviom feedback
+description: Share public feedback about the continuity garden and Lantern format.
+title: "Feedback: "
+labels:
+  - feedback
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping Luviom grow. GitHub Issues are public. Do not include Lantern contents, credentials, personal identifiers, private conversation text, or links to private material.
+  - type: textarea
+    id: observation
+    attributes:
+      label: What did you notice?
+      description: Describe the idea or behavior without including private content.
+      placeholder: The smallest useful improvement would be...
+    validations:
+      required: true
+  - type: textarea
+    id: continuity
+    attributes:
+      label: How would this improve continuity?
+      description: Tell us what an agent or human would understand more safely after a handoff.
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Security or privacy implications
+      description: Name any risk, trust boundary, or safer alternative you see.
+    validations:
+      required: true
+  - type: checkboxes
+    id: public_review
+    attributes:
+      label: Public-content check
+      options:
+        - label: I confirm this issue contains no secrets, credentials, private Lantern content, personal identifiers, or private conversation text.
+          required: true

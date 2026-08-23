@@ -476,7 +476,7 @@ export default function Home() {
           <span>Luviom</span>
         </a>
         <p>A continuity garden for human + AI thought.</p>
-        <a href="https://github.com/fsu-seminole/luviom/issues" target="_blank" rel="noreferrer">Share feedback on GitHub ↗</a>
+        <span>Public feedback is temporarily paused.</span>
       </footer>
     </main>
   );

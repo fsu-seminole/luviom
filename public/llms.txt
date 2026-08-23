@@ -20,4 +20,4 @@ Luviom is a public, static prototype. It has no accounts, uploads, database, ana
 
 ## Feedback
 
-- [GitHub Issues](https://github.com/fsu-seminole/luviom/issues): Public design feedback. Never include secrets or private conversation content.
+- Luviom currently exposes no public feedback endpoint. Never include secrets or private conversation content in public feedback.

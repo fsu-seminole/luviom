@@ -1,4 +1,4 @@
-name: Deploy Luviom to GitHub Pages
+name: Deploy Luviom to GitHub Pages (temporary holding page)
 
 on:
   push:
@@ -20,19 +20,10 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - name: Set up Node.js
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
-        with:
-          node-version: "22.13.0"
-          cache: npm
-      - name: Install exact dependencies
-        run: npm ci
-      - name: Build static release
-        run: npm run build:pages
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
         with:
-          path: dist-pages
+          path: holding
 
   deploy:
     environment:

@@ -1,0 +1,128 @@
+/* A dark stage between acts: one light being tested, fog drifting through. */
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#040506}
+body{position:relative;min-height:100svh}
+
+.stage,.fog,.vignette{position:fixed;inset:0;pointer-events:none}
+
+/* Spotlight cone from above */
+.beam{
+  position:absolute;left:50%;top:-12vh;width:min(120vw,1100px);height:84vh;
+  transform:translateX(-50%);transform-origin:50% 0;
+  filter:blur(26px);
+  opacity:.75;
+  animation:flicker 11s steps(1,end) infinite, sway 18s ease-in-out infinite alternate;
+}
+.beam::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(255,236,196,.38) 0%,rgba(255,226,170,.14) 55%,rgba(255,220,160,0) 100%);
+  clip-path:polygon(45% 0,55% 0,86% 100%,14% 100%);
+}
+.beam--soft{
+  width:min(160vw,1500px);filter:blur(60px);
+  animation:flicker 11s steps(1,end) infinite;
+}
+.beam--soft::before{clip-path:polygon(42% 0,58% 0,100% 100%,0 100%)}
+
+/* Light pooling on the stage floor */
+.pool{
+  position:absolute;left:50%;top:64vh;width:min(110vw,980px);height:22vh;transform:translateX(-50%);
+  background:radial-gradient(ellipse at center,rgba(255,226,170,.24) 0%,rgba(255,214,150,.08) 45%,rgba(0,0,0,0) 70%);
+  filter:blur(6px);
+  animation:flicker 11s steps(1,end) infinite;
+}
+.floor{
+  position:absolute;left:0;right:0;bottom:0;height:34vh;
+  background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(18,16,14,.65) 40%,#070707 100%);
+}
+
+/* The mark, waiting in the light */
+.mark{
+  position:fixed;inset:0;display:grid;place-items:center;padding:0 8vw;
+  z-index:2;pointer-events:none;
+}
+.mark img{
+  width:min(62vw,460px);height:auto;margin-top:-4vh;
+  opacity:0;filter:blur(6px) brightness(.8);
+  animation:emerge 4.5s ease-out .6s forwards, breathe 9s ease-in-out 5s infinite;
+}
+
+/* Fog: soft clouds drifting at different speeds and depths */
+.fog{
+  left:-50%;right:-50%;
+  background-repeat:repeat-x;
+  will-change:transform;
+}
+.fog--back{
+  top:18vh;bottom:-10vh;opacity:.9;filter:blur(30px);
+  background-image:
+    radial-gradient(40% 30% at 15% 60%,rgba(170,176,182,.34),transparent 70%),
+    radial-gradient(35% 26% at 45% 45%,rgba(150,156,162,.30),transparent 70%),
+    radial-gradient(45% 34% at 78% 62%,rgba(170,176,182,.2),transparent 72%);
+  background-size:100% 100%;
+  animation:drift 70s linear infinite;
+}
+.fog--front{
+  z-index:3;top:36vh;bottom:-20vh;opacity:.85;filter:blur(38px);
+  background-image:
+    radial-gradient(30% 34% at 20% 50%,rgba(190,194,198,.2),transparent 70%),
+    radial-gradient(38% 30% at 62% 58%,rgba(180,184,190,.29),transparent 72%),
+    radial-gradient(26% 28% at 90% 46%,rgba(190,194,198,.28),transparent 70%);
+  animation:drift-rev 52s linear infinite;
+}
+.fog--low{
+  z-index:3;top:60vh;bottom:-6vh;opacity:1;filter:blur(24px);
+  background-image:
+    radial-gradient(50% 60% at 25% 70%,rgba(200,200,204,.34),transparent 72%),
+    radial-gradient(45% 55% at 70% 65%,rgba(190,192,196,.2),transparent 72%);
+  animation:drift 38s linear infinite;
+}
+
+/* Dust drifting through the beam */
+.motes{position:absolute;left:50%;top:0;width:min(60vw,520px);height:70vh;transform:translateX(-50%)}
+.motes i{
+  position:absolute;width:2px;height:2px;border-radius:50%;
+  background:rgba(255,236,200,.75);box-shadow:0 0 6px rgba(255,226,170,.8);
+  opacity:0;animation:float 14s linear infinite;
+}
+.motes i:nth-child(1){left:22%;animation-delay:0s}
+.motes i:nth-child(2){left:38%;animation-delay:2.5s;animation-duration:17s}
+.motes i:nth-child(3){left:51%;animation-delay:5s}
+.motes i:nth-child(4){left:63%;animation-delay:1.2s;animation-duration:19s}
+.motes i:nth-child(5){left:74%;animation-delay:7s}
+.motes i:nth-child(6){left:30%;animation-delay:9s;animation-duration:16s}
+.motes i:nth-child(7){left:57%;animation-delay:11s;animation-duration:20s}
+.motes i:nth-child(8){left:45%;animation-delay:3.8s;animation-duration:22s}
+.motes i:nth-child(9){left:68%;animation-delay:13s}
+
+.vignette{
+  z-index:4;
+  background:radial-gradient(ellipse 75% 70% at 50% 42%,transparent 55%,rgba(0,0,0,.75) 100%);
+}
+
+@keyframes emerge{to{opacity:.92;filter:blur(0) brightness(1)}}
+@keyframes breathe{0%,100%{opacity:.92}50%{opacity:.78}}
+@keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(25%,0,0)}}
+@keyframes drift-rev{from{transform:translate3d(0,0,0)}to{transform:translate3d(-25%,0,0)}}
+@keyframes sway{from{transform:translateX(-50%) rotate(-1.2deg)}to{transform:translateX(-50%) rotate(1.2deg)}}
+@keyframes float{
+  0%{transform:translate(0,62vh);opacity:0}
+  15%{opacity:.8}
+  85%{opacity:.6}
+  100%{transform:translate(18px,8vh);opacity:0}
+}
+/* A light being tested: mostly steady, with an occasional stutter */
+@keyframes flicker{
+  0%{opacity:var(--o,.75)}
+  71%{opacity:.18}
+  72%{opacity:var(--o,.75)}
+  73.5%{opacity:.3}
+  74.5%{opacity:var(--o,.75)}
+  100%{opacity:var(--o,.75)}
+}
+.beam{--o:.75}.beam--soft{--o:.28}.pool{--o:1}
+
+@media (prefers-reduced-motion:reduce){
+  .beam,.beam--soft,.pool,.fog,.motes i{animation:none}
+  .mark img{animation:none;opacity:.92;filter:none}
+}
